@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumiere Med Spa — Better Memories for Your Skin</title>
+<meta name="description" content="Premium wellness and med spa template. Light mode curtain reveal with endowment effect, reciprocity, and social proof patterns.">
+<!--
+  RADICAL TEMPLATE: Lumiere Med Spa (Light Mode Curtain)
+  Behavioural Science: Endowment Effect, Reciprocity, Social Proof, Halo Effect,
+  Anchoring, Mere Exposure, Affect Heuristic, Framing Effect
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Gainsborough:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf8f5; --surface: #ffffff; --sage: #7a8b6f; --sage-dark: #5a6b4f;
+  --blush: #d4a5a5; --gold: #b8965a; --charcoal: #2d2d2d; --warm-gray: #8a8580;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--charcoal);line-height:1.6;}
+
+/* === CURTAIN (light cream) === */
+.hero{position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--bg);}
+.hero::before,.hero::after{content:'';position:absolute;top:0;width:50%;height:100%;background:#e8e4dc;z-index:10;transition:transform 1.4s cubic-bezier(.76,0,.24,1);}
+.hero::before{left:0;transform-origin:left;}
+.hero::after{right:0;transform-origin:right;}
+.hero.revealed::before{transform:translateX(-100%);}
+.hero.revealed::after{transform:translateX(100%);}
+.hero-content{position:relative;z-index:5;max-width:680px;padding:24px;opacity:0;transform:translateY(30px);transition:opacity .8s ease 1.2s,transform .8s ease 1.2s;}
+.hero.revealed .hero-content{opacity:1;transform:translateY(0);}
+.hero h1{font-family:'Cormorant Gainsborough',serif;font-size:clamp(32px,5.5vw,58px);font-weight:400;line-height:1.2;margin-bottom:16px;color:var(--charcoal);}
+.hero h1 span{color:var(--sage);}
+.hero p{font-size:17px;color:var(--warm-gray);margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto;}
+.btn-sage{display:inline-block;background:var(--sage);color:#fff;padding:16px 40px;border-radius:50px;text-decoration:none;font-weight:600;font-size:14px;transition:transform .2s,box-shadow .2s;letter-spacing:.5px;}
+.btn-sage:hover{transform:scale(1.05);box-shadow:0 8px 30px rgba(122,139,111,.3);background:var(--sage-dark);}
+
+/* Floating botanicals */
+.float-el{position:absolute;opacity:.06;animation:float 6s ease-in-out infinite;}
+.leaf-1{width:80px;height:80px;background:var(--sage);border-radius:80% 0 55% 50%/55% 0 80% 50%;top:15%;left:8%;animation-delay:0s;}
+.leaf-2{width:60px;height:60px;background:var(--blush);border-radius:80% 0 55% 50%/55% 0 80% 50%;bottom:20%;right:10%;animation-delay:2s;transform:rotate(45deg);}
+.leaf-3{width:50px;height:50px;background:var(--gold);border-radius:50%;top:55%;left:75%;animation-delay:4s;}
+
+/* === SECTIONS === */
+.section{padding:80px 24px;max-width:1000px;margin:0 auto;}
+.section-alt{background:var(--surface);}
+.section-sage{background:#f0f4ee;}
+.section h2{font-family:'Cormorant Gainsborough',serif;font-size:32px;text-align:center;margin-bottom:12px;font-weight:500;}
+.section .subtitle{text-align:center;color:var(--warm-gray);font-size:15px;margin-bottom:48px;}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* === ENDOWMENT QUIZ === */
+.quiz-section{text-align:center;padding:80px 24px;background:var(--surface);}
+.quiz-grid{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:32px;}
+.quiz-btn{background:var(--bg);border:2px solid #e0dcd6;border-radius:16px;padding:32px 28px;width:200px;cursor:pointer;transition:all .3s cubic-bezier(.34,1.56,.64,1);text-align:center;}
+.quiz-btn:hover{transform:translateY(-8px);border-color:var(--sage);box-shadow:0 12px 30px rgba(122,139,111,.12);}
+.quiz-btn .icon{font-size:36px;margin-bottom:12px;}
+.quiz-btn h4{font-size:15px;font-weight:600;margin-bottom:4px;}
+.quiz-btn p{font-size:12px;color:var(--warm-gray);}
+
+/* === TREATMENT CARDS === */
+.treat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;}
+.treat-card{background:var(--surface);border:1px solid #e8e4dc;border-radius:16px;padding:32px;text-align:center;transition:transform .3s,box-shadow .3s;}
+.treat-card:hover{transform:translateY(-8px);box-shadow:0 12px 40px rgba(0,0,0,.06);}
+.treat-card.popular{border-color:var(--sage);border-width:2px;position:relative;}
+.treat-card.popular::before{content:'MOST LOVED';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--sage);color:#fff;padding:4px 16px;border-radius:12px;font-size:11px;font-weight:600;letter-spacing:1px;}
+.treat-card h3{font-family:'Cormorant Gainsborough',serif;font-size:22px;margin-bottom:8px;color:var(--sage-dark);}
+.treat-card .price{font-size:32px;font-weight:700;margin:12px 0 4px;}
+.treat-card .bonus{font-size:13px;color:var(--sage);font-weight:600;margin-bottom:12px;}
+.treat-card .desc{font-size:14px;color:var(--warm-gray);margin-bottom:16px;}
+.treat-card .social{font-size:12px;color:var(--blush);font-weight:600;}
+
+/* === HALO BEFORE/AFTER === */
+.halo-section{text-align:center;padding:80px 24px;background:#f0f4ee;}
+.halo-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:700px;margin:32px auto 0;}
+.halo-card{border-radius:16px;height:220px;display:flex;align-items:flex-end;padding:20px;position:relative;overflow:hidden;}
+.halo-card.before{background:linear-gradient(135deg,#d5c5b5,#c4b5a5);}
+.halo-card.after{background:linear-gradient(135deg,var(--sage),#9ab88e);}
+.halo-label{background:rgba(255,255,255,.9);color:var(--charcoal);padding:6px 20px;border-radius:20px;font-size:13px;font-weight:600;}
+
+/* === TESTIMONIALS === */
+.test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;}
+.test-card{background:var(--surface);border:1px solid #e8e4dc;border-radius:12px;padding:24px;}
+.test-card .stars{color:var(--gold);margin-bottom:10px;}
+.test-card blockquote{font-size:14px;color:var(--charcoal);line-height:1.7;margin-bottom:12px;}
+.test-card .author{font-size:13px;font-weight:600;color:var(--sage-dark);}
+
+/* Marquee */
+.marquee{background:var(--surface);border-top:1px solid #e8e4dc;border-bottom:1px solid #e8e4dc;padding:16px 0;overflow:hidden;white-space:nowrap;}
+.marquee-inner{display:inline-block;animation:scroll-left 22.5s linear infinite;}
+.marquee-inner span{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--sage);opacity:.5;margin:0 32px;}
+
+/* === RECIPROCITY CTA === */
+.reciprocity{text-align:center;padding:80px 24px;background:var(--surface);}
+.reciprocity .gift-box{background:var(--bg);border:2px dashed var(--sage);border-radius:20px;padding:40px;max-width:520px;margin:0 auto 32px;}
+.reciprocity h3{font-family:'Cormorant Gainsborough',serif;font-size:26px;margin-bottom:8px;}
+.reciprocity p{font-size:14px;color:var(--warm-gray);margin-bottom:20px;}
+.btn-outline{display:inline-block;background:transparent;color:var(--sage);border:2px solid var(--sage);padding:14px 36px;border-radius:50px;text-decoration:none;font-weight:600;font-size:14px;transition:all .2s;}
+.btn-outline:hover{background:var(--sage);color:#fff;}
+
+/* === BOOKING CTA === */
+.booking-cta{text-align:center;padding:100px 24px;background:linear-gradient(135deg,var(--sage-dark),var(--sage));color:#fff;}
+.booking-cta h2{font-family:'Cormorant Gainsborough',serif;font-size:clamp(28px,4vw,40px);margin-bottom:12px;color:#fff;}
+.booking-cta p{opacity:.85;margin-bottom:32px;font-size:16px;}
+.btn-white{display:inline-block;background:#fff;color:var(--sage-dark);padding:16px 40px;border-radius:50px;text-decoration:none;font-weight:600;font-size:15px;transition:transform .2s;animation:pulse 3s ease-in-out infinite;}
+.btn-white:hover{transform:scale(1.05);}
+
+footer{text-align:center;padding:32px;font-size:13px;color:var(--warm-gray);background:var(--bg);}
+
+@keyframes scroll-left{from{transform:translateX(0)}to{transform:translateX(-33.333%)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+@keyframes pulse{0%,100%{opacity:.7}50%{opacity:1}}
+
+@media(max-width:768px){
+  .treat-grid,.test-grid{grid-template-columns:1fr;}
+  .halo-grid{grid-template-columns:1fr;}
+  .quiz-btn{width:160px;padding:24px 16px;}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO with cream curtain -->
+<div class="hero" id="hero">
+  <div class="float-el leaf-1"></div>
+  <div class="float-el leaf-2"></div>
+  <div class="float-el leaf-3"></div>
+  <div class="hero-content">
+    <h1>Your Skin Remembers Everything.<br><span>Let's Give It Better Memories.</span></h1>
+    <p>Science-led skincare in a space designed for calm. Real results you can see and feel — no filters needed.</p>
+    <a href="#treatments" class="btn-sage">Book Your Consultation</a>
+  </div>
+</div>
+
+<!-- ENDOWMENT QUIZ (Endowment Effect — ownership begins here) -->
+<div class="quiz-section">
+  <h2 class="reveal" style="font-family:'Cormorant Gainsborough',serif;font-size:32px;font-weight:500;">Your Personalized Skin Profile</h2>
+  <p class="reveal" style="color:var(--warm-gray);font-size:15px;">What's your skin goal? Start here — it takes 30 seconds.</p>
+  <div class="quiz-grid">
+    <div class="quiz-btn reveal">
+      <div class="icon">&#10024;</div>
+      <h4>Ageing Gracefully</h4>
+      <p>Fine lines, firmness, luminosity</p>
+    </div>
+    <div class="quiz-btn reveal">
+      <div class="icon">&#9728;&#65039;</div>
+      <h4>Glow Up</h4>
+      <p>Dullness, uneven tone, hydration</p>
+    </div>
+    <div class="quiz-btn reveal">
+      <div class="icon">&#128161;</div>
+      <h4>Problem Solving</h4>
+      <p>Acne, redness, sensitivity</p>
+    </div>
+  </div>
+</div>
+
+<!-- TREATMENTS: Anchoring + Social Proof + Reciprocity -->
+<div class="section" id="treatments">
+  <h2 class="reveal">Our Signature Treatments</h2>
+  <p class="subtitle reveal">Each includes a complimentary skin analysis (worth $95). Because we believe in earning your trust first.</p>
+  <div class="treat-grid">
+    <div class="treat-card reveal">
+      <h3>Signature Facial</h3>
+      <div class="price">$180</div>
+      <div class="desc">60 minutes of targeted hydration, extraction, and LED therapy. Your skin, reset.</div>
+      <div class="social">Booked 47 times this month</div>
+    </div>
+    <div class="treat-card popular reveal">
+      <h3>Hydra Glow Package</h3>
+      <div class="price">$320</div>
+      <div class="bonus">3 sessions of targeted radiance</div>
+      <div class="desc">Our most transformative programme. Chemical peel + microneedling + LED. Payment plans available.</div>
+      <div class="social">92% of clients rebook</div>
+    </div>
+    <div class="treat-card reveal">
+      <h3>Total Transformation</h3>
+      <div class="price">$850</div>
+      <div class="bonus">6-week programme</div>
+      <div class="desc">The full reset. Bespoke protocol designed around your skin profile. Includes homecare kit.</div>
+      <div class="social">Investment in yourself, not a cost</div>
+    </div>
+  </div>
+</div>
+
+<!-- HALO EFFECT: Beautiful design = quality -->
+<div class="halo-section">
+  <h2 class="reveal" style="font-family:'Cormorant Gainsborough',serif;font-size:32px;font-weight:500;">Real Results. Real Confidence.</h2>
+  <p class="reveal" style="color:var(--warm-gray);font-size:15px;">No filters, no photoshop. Just science-led skincare at work.</p>
+  <div class="halo-grid">
+    <div class="halo-card before reveal"><span class="halo-label">Before</span></div>
+    <div class="halo-card after reveal"><span class="halo-label">After 6 Weeks</span></div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="section">
+  <h2 class="reveal">What Our Clients Say</h2>
+  <p class="subtitle reveal">Because trust is built on honesty, not marketing.</p>
+  <div class="test-grid">
+    <div class="test-card reveal">
+      <div class="stars">&starf;&starf;&starf;&starf;&starf;</div>
+      <blockquote>"I've spent thousands on skincare products. Three sessions here did more than all of them combined."</blockquote>
+      <div class="author">Mia Chen</div>
+    </div>
+    <div class="test-card reveal">
+      <div class="stars">&starf;&starf;&starf;&starf;&starf;</div>
+      <blockquote>"The space itself is healing. And then the results — my husband noticed within a week."</blockquote>
+      <div class="author">Sarah Al-Rashid</div>
+    </div>
+    <div class="test-card reveal">
+      <div class="stars">&starf;&starf;&starf;&starf;&starf;</div>
+      <blockquote>"I was sceptical. But the before/after photos don't lie. My confidence is completely different now."</blockquote>
+      <div class="author">Lauren Peters</div>
+    </div>
+    <div class="test-card reveal">
+      <div class="stars">&starf;&starf;&starf;&starf;&starf;</div>
+      <blockquote>"They gave me a free consultation that was more thorough than my last paid dermatologist visit."</blockquote>
+      <div class="author">David Okonkwo</div>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST MARQUEE -->
+<div class="marquee">
+  <div class="marquee-inner">
+    <span>FDA-Approved Devices</span><span>Medical-Grade Products</span><span>Certified Aestheticians</span><span>5,000+ Treatments</span><span>4.9&starf; Rating</span>
+    <span>FDA-Approved Devices</span><span>Medical-Grade Products</span><span>Certified Aestheticians</span><span>5,000+ Treatments</span><span>4.9&starf; Rating</span>
+    <span>FDA-Approved Devices</span><span>Medical-Grade Products</span><span>Certified Aestheticians</span><span>5,000+ Treatments</span><span>4.9&starf; Rating</span>
+  </div>
+</div>
+
+<!-- RECIPROCITY: Free skin guide -->
+<div class="reciprocity">
+  <div class="gift-box reveal">
+    <h3>Your Free Skin Guide</h3>
+    <p>12 pages of skincare science we think everyone should know. No strings attached — just our way of saying we care about your skin, whether you book or not.</p>
+    <a href="#" class="btn-outline">Download Free Guide</a>
+  </div>
+</div>
+
+<!-- BOOKING CTA -->
+<div class="booking-cta">
+  <h2 class="reveal">Ready to feel like yourself again?</h2>
+  <p class="reveal">Your consultation is free. Your transformation starts the moment you decide.</p>
+  <a href="#" class="btn-white reveal">Book Free Consultation</a>
+</div>
+
+<footer>
+  <p>&copy; 2026 Lumiere Med Spa. An InclusiFund Studio template.</p>
+</footer>
+
+<script>
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('hero').classList.add('revealed'), 300);
+});
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.transitionDelay = `${entry.target.dataset.delay || 0}s`;
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.dataset.delay = (i % 4) * 0.1;
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
